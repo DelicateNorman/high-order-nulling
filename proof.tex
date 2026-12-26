@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Throughput gains from shaping a high-order nulling array},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}EXOPLANETS \quad / \quad NULLING ARRAYS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\J}[2]{J_{#1}^{(#2)}}
+\newcommand{\mn}{\lfloor n/2\rfloor}
+\newcommand{\cP}{\mathcal P}
+{\Huge\bfseries\color{ink}Throughput gains from shaping\\[2pt]a high-order nulling array\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{An array design question}
+A lossless optical combiner sends all pupil polynomials of degree below $n$ into rejected outputs. For a close companion the power in the remaining outputs then starts at order $2n$ or higher in angular separation. With a fixed outer radius and total collection weight, where should one put the collectors to maximize the leading azimuth-averaged throughput?
+
+Let $F_n$ be the optimum in the normalization of Section 1. Uniform collection on the rim gives 2 at every order, and a uniformly filled disk gives 1. We ask whether
+\[
+ \boxed{\displaystyle \lim_{n\to\infty} n(F_n-2)\ \text{exists and is finite}.}
+\]
+We obtain the following partial results:
+\[
+ \liminf_{n\to\infty} n(F_n-2)\ \ge\ \frac3\pi,\qquad
+ F_n=2+O(n^{-1/2}).
+\]
+The lower bound comes from a family of positive radial quadratures and the upper bound from a filtered Chebyshev polynomial. Thus the leading benefit of redesigning the rim vanishes. The rate remains undetermined.
+\begin{center}
+\includegraphics[width=.99\linewidth]{gain.png}
+\end{center}
+Each point represents bounds on the global optimum, with no restriction to a particular number of rings. The markers do not determine the asymptotics.
+
+\page{1 \quad Light in all dark outputs}
+Use a monochromatic scalar point-collector model. Positions $x$ lie in the closed unit disk $D$ in the pupil plane. A probability measure $\nu$ specifies relative collection weights. For a finite array the incoming amplitudes are the samples of the plane wave multiplied by the square roots of these weights. Equivalently, use $L^2(\nu)$ with unit-norm incident field
+\[
+ \psi_{z,\theta}(x)=\exp(iz\,e_\theta\cdot x),\qquad
+ e_\theta=(\cos\theta,\sin\theta).
+\]
+The dimensionless separation $z$ is the transverse wave number times the outer radius. The on-axis star has $z=0$. Assume ideal coherent combination and count all power emerging from the retained orthogonal modes.
+
+Write $\cP_{n-1}$ for the restrictions of complex polynomials in the two coordinates of total degree at most $n-1$, with $n\ge1$. Reject this space, and let $Q$ project onto its orthogonal complement. The null is required at amplitude orders $0,\ldots,n-1$ for every azimuth. A mode with this property must be orthogonal to $\cP_{n-1}$, since the powers $(e_\theta\cdot x)^j$ span the homogeneous polynomials of degree $j$ as $\theta$ varies. This follows by using $j+1$ distinct slopes and a Vandermonde matrix. Keeping the whole complement thus gives the largest transmitted power allowed by this null.
+
+\subt{Normalize before optimizing}
+With $\langle\cdot\rangle_\theta$ denoting uniform angular average, Taylor expansion gives
+\begin{align*}
+ \left\langle\|Q\psi_{z,\theta}\|^2\right\rangle_\theta
+ &=\frac{(z/2)^{2n}}{(n!)^2}F_n(\nu)+O_n(z^{2n+2}),\\
+ F_n(\nu)&=\left\langle\min_{p\in\cP_{n-1}}
+ \int_D |(2e_\theta\cdot x)^n-p(x)|^2\,\dd\nu(x)\right\rangle_\theta,\\
+ F_n&=\sup_{\nu} F_n(\nu).
+\end{align*}
+The bound $|e_\theta\cdot x|\le1$ controls the remainder, and opposite azimuths remove the odd power. First take the small-angle coefficient at each fixed $n$, then study large $n$. The combiner depends on the array and the chosen order. The fitted polynomial varies with the incoming wave because it represents the part rejected by that same fixed projection.
+
+There is no minimum spacing, collecting-area density bound, obscuration, finite stellar disk, aberration model or noise penalty here. The normalized coefficient can exceed one even though the transmitted power fraction cannot.
+
+\page{2 \quad Reduction to radial moments}
+Rotating $\nu$ leaves $F_n(\nu)$ unchanged. Averaging over rotations can only increase it. Indeed the minimum of an average of squared errors is at least the average of their minima. Hence take uniform azimuth at each squared radius $s=|x|^2$, with radial probability $\mu$ on $[0,1]$.
+
+Put $x_1+ix_2=\sqrt{s}\,\ee^{i\phi}$. For illumination along the first axis,
+\[
+ (2x_1)^n=\sum_{j=0}^n\binom nj s^{n/2}\ee^{i(n-2j)\phi}.
+\]
+The angular harmonics are orthogonal. At frequency $n-2j$ the lower-degree terms are exactly the same harmonic times $s^{\ell/2}$ times a polynomial of degree below $k$, with
+\[
+ k=\min(j,n-j),\qquad \ell=n-2k.
+\]
+Indeed a monomial in the complex coordinate and its conjugate has frequency the difference of its exponents and degree their sum. We obtain
+\[
+ F_n=\max_\mu\sum_{k=0}^{\mn} b_k
+ \min_{p\ {\rm monic},\,\deg p=k}\int_0^1s^\ell p(s)^2\,\dd\mu(s),
+ \qquad b_k=(2-[2k=n])\binom nk^2 .
+\]
+Here $[\,\cdot\,]$ is an indicator. Real coefficients suffice by separating real and imaginary parts. The degree-zero polynomial is one. Each minimum is attained by finite-dimensional projection, also for degenerate moment matrices. The objective is upper semicontinuous on a compact set because it is an infimum of continuous linear functionals.
+
+\subt{No infinite optical hardware required}
+Only moments up to degree $n$ occur. By convexity of the moment hull, at most $n+1$ squared radii suffice (Carath\'eodory in dimension $n$). At each radius take $2n+1$ equally spaced azimuths of identical weight within that ring. This integrates every angular frequency of absolute value at most $2n$ exactly, including all terms in every squared error. Coincident collectors at the origin may be merged. Thus finite arrays achieve the same optimum.
+
+A rim has $\mu=\delta_1$ and all $k>0$ residuals can vanish there, leaving 2. At $n=2$ the objective is $6\int s^2\,\dd\mu-4(\int s\,\dd\mu)^2$. Using $s^2\le s$ gives the sharp value $9/4$ at a rim weight of $3/4$ with the rest at the center.
+
+\page{3 \quad A bound for every geometry}
+For each illumination direction it suffices to choose a single real polynomial in $x=e_\theta\cdot x_{\rm pupil}$ with the prescribed leading coefficient $2^n$. The difference from $(2x)^n$ has degree below $n$, hence can be rejected. A bound on the angular mean square uniform in the radius bounds $F_n$.
+
+The usual choice $2T_n(x)$, with $T_n(\cos u)=\cos(nu)$, gives $F_n\le4$. Its angular average of the square at the pupil center is four for even $n$. We damp that region while retaining the leading coefficient.
+
+\subt{A polynomial from a geometric series}
+For $0<\delta<1/2$ let $\rho=1-\delta$, $u=\arccos x$, $v=-\ee^{-2iu}$ and
+\[
+ H(v)=\frac{1-v}{1-\rho v}=1-\delta\sum_{j\ge1}\rho^{j-1}v^j.
+\]
+Use $Y=2\operatorname{Re}(\ee^{inu}H(v))$ and its truncation $Y_*$ keeping $j\le n-1$. The leading term is $2T_n$ and each added term is proportional to $T_{|n-2j|}$ of strictly smaller degree. Thus $Y_*$ is admissible. The bound $|Y-Y_*|\le2\rho^{n-1}$ and
+\[
+ |H|^2=\frac{4x^2}{\delta^2+4\rho x^2}\le1/\rho
+\]
+give a uniform $O(\rho^{n-1})$ error in the square.
+
+\subt{Nonoscillatory part}
+At radius $r$ write $x=r\cos\theta$. Then
+\[
+ \langle Y^2\rangle_\theta
+ =\frac2\rho\left(1-\frac{\delta}{\sqrt{\delta^2+4\rho r^2}}\right)
+ +2\operatorname{Re}\left\langle \ee^{2inu}H(v)^2\right\rangle_\theta .
+\]
+The first term follows by integrating $2|H|^2$, using $\tan\theta$ on a quadrant. For $r\le\delta/4$ one can bound the full $Y^2$ directly by $16r^2/\delta^2\le1$. For larger $r$ the deficit from $2/\rho$ in the first term will absorb the oscillatory contribution.
+
+\page{4 \quad Uniform control of the oscillation}
+Assume $nr\ge1$. By reflection work on $[0,\pi]$. The phase $u=\arccos(r\cos\theta)$ increases, with
+\[
+ u'(\theta)=\frac{r\sin\theta}{\sqrt{1-r^2\cos^2\theta}} .
+\]
+It is monotone on each half of that interval. For $r=1$ use $u=\theta$ there. The amplitude $B(\theta)=H(-\ee^{-2iu})^2$ satisfies
+\[
+ \sup |B|\le 2,\qquad \int_0^\pi |B'|\,\dd\theta\le 4\pi.
+\]
+Indeed $v$ traverses at most one circle. The fractional linear map $H$ maps the unit circle to the circle of center and radius $1/(1+\rho)$, as is seen by solving for $v$ and imposing $|v|=1$. The length bound for $H$ times $2\sup|H|$ gives the stated variation bound.
+
+Remove two end intervals of length $\eta=(nr)^{-1/2}$. Their combined contribution before normalization is at most $4\eta$. On the remaining interval $u'\ge 2r\eta/\pi$. Integrate by parts on each half, writing
+\[
+ \int B\ee^{2inu}\,\dd\theta
+ =\left[\frac{B\ee^{2inu}}{2in u'}\right]
+ -\int \frac{\ee^{2inu}}{2in}\left(\frac{B}{u'}\right)'\dd\theta .
+\]
+The supremum and the variation of $1/u'$ on each half are at most $\pi/(2r\eta)$. In particular there is an absolute $C$ with
+\[
+ 2|\langle\ee^{2inu}B\rangle_\theta|\le C/\sqrt{nr}.
+\]
+
+\subt{Choosing the width}
+Take $\delta=A/\sqrt n$ with $A$ a sufficiently large fixed constant. For $r\ge\delta/4$ we have $nr\ge1$ eventually, and the deficit in Section 3 is at least
+\[
+ \frac{2\delta}{\sqrt{20}\,r}\ \ge\ \frac{2A}{\sqrt{20}\sqrt{nr}} .
+\]
+This dominates the oscillation uniformly. Together with the central estimate and the truncation error this gives
+\[
+ 2\le F_n\le\frac2{1-\delta}+O((1-\delta)^{n-1})=2+O(n^{-1/2}).
+\]
+No restriction on the number of collectors or the radial distribution entered this estimate.
+\page{5 \quad Radial polynomial identities}
+We need explicit projections for a family of trial arrays. For nonnegative integers $a,b$, let $\J{j}{a,b}(s)=P_j^{(a,b)}(2s-1)$ denote a shifted Jacobi polynomial. The weight is $(1-s)^a s^b$. The needed normalizations follow from
+\[
+ (1-s)^a s^b\J{j}{a,b}(s)=
+ \frac{(-1)^j}{j!}\left(\frac{\dd}{\dd s}\right)^j
+ \big[(1-s)^{a+j}s^{b+j}\big].
+\]
+Integration by parts gives orthogonality to lower degrees. Leading and endpoint terms give respectively $\binom{2j+a+b}{j}$ and $\binom{j+a}{j}$ as leading coefficient and value at one. The squared norm is
+\[
+ \frac{(j+a)!(j+b)!}{(2j+a+b+1)j!(j+a+b)!},
+\]
+by integrating by parts against the polynomial and evaluating the beta integral. For the uniform disk, $s$ is uniform, so taking $a=0,b=\ell,j=k$ yields $1/(n+1)$ for each of the $n+1$ harmonics after the binomial factor. This verifies $F_n(\nu_{\rm disk})=1$.
+
+\subt{Two integrals}
+For any polynomial $p$ of degree at most $j$,
+\[
+ \int_0^1 s^b\J{j}{1,b}(s)p(s)\,\dd s=\frac{p(1)}{j+b+1}.
+\]
+Indeed the part $p-p(1)$ disappears by orthogonality. For $p=1$ integrate the derivative formula by parts against $(1-s)^{-1}$. All boundary terms vanish and the remaining integral is $\int_0^1 s^{j+b}\dd s$.
+
+Write $H_j=\sum_{i=1}^j1/i$ with $H_0=0$. Then
+\[
+ \int_0^1\frac{1-s^b\J{j}{0,b}(s)^2}{1-s}\,\dd s=H_j+H_{j+b}.
+\]
+To see this, replace the square by the first power under the integral. The change vanishes by orthogonality since $(1-\J{j}{0,b})/(1-s)$ has degree below $j$ or is zero. For $j=0$ the answer is $H_b$. For $j\ge1$,
+\[
+ \J{j}{0,b}-\J{j-1}{0,b}
+ =(s-1)\frac{2j+b}{j}\J{j-1}{1,b},
+\]
+by division at one, orthogonality and leading coefficients. Thus the integral increments by $(2j+b)/(j(j+b))$, proving the formula.
+
+\page{6 \quad Interior rings with a controlled top moment}
+Let $n\ge2$, $m=\mn$, $b=1$ for even $n$ and $b=0$ for odd $n$, and $j=m-b$. Put
+\[
+ D(s)=s^b\J{j}{0,b}(s)^2,\quad
+ E_n=\frac1{n\binom{n-1}{j}^2}.
+\]
+The $m$ distinct zeros of $D$ in $[0,1)$ are the nodes $s_i$. The orthogonal factor has $j$ simple interior roots by the usual sign-change argument. Otherwise the product of the linear factors at its interior sign changes would be a lower-degree polynomial with nonzero inner product against it.
+
+Let $\lambda_i$ integrate the Lagrange basis polynomials at these nodes with respect to $\dd s$. This quadrature is exact through degree $n-2$. Indeed divide by $s^b\J{j}{0,b}$ and integrate. The quotient, if present, has degree at most $j-1$, so its contribution vanishes. The remainder is covered by interpolation. Each weight is positive by applying exactness to the square of the associated basis polynomial, of degree $2m-2\le n-2$. Applying the rule to $(1-D)/(1-s)$ gives
+\[
+ \sum_i\frac{\lambda_i}{1-s_i}=H_j+H_{j+b}.
+\]
+For a polynomial $h$ of degree at most $n-1$ the error is
+\[
+ \int_0^1 h(s)\dd s-\sum_i\lambda_i h(s_i)=E_n[s^{n-1}]h .
+\]
+This follows by testing $D$, of degree $n-1$, leading coefficient $\binom{n-1}{j}^2$ and integral $1/n$.
+
+\subt{A probability distribution}
+For $0<t<(H_j+H_{j+b})^{-1}$ assign weights $t\lambda_i/(1-s_i)$ and put the remaining mass at $s=1$. Denote this probability by $\mu_t$. For every polynomial $g$ through degree $n$ its integral is exactly
+\[
+ L_t(g)=g(1)+t\int_0^1\frac{g(s)-g(1)}{1-s}\,\dd s+
+ tE_n[s^n]g .
+\]
+Apply the preceding quadrature to $(g(s)-g(1))/(1-s)$ to obtain the positive sign of the last term. The rule modifies the top moment while fixing all lower moments at the values given by the first two terms. This top moment contributes in every angular harmonic.
+
+\page{7 \quad Exact response of the trial array}
+For each $1\le k\le m$, write $\ell=n-2k$, $d_k=1/k+1/(n-k)$. Absorb the binomial into the polynomial, so its leading coefficient must be $\binom nk$. Use
+\[
+ q=\frac nk (s-1)\J{k-1}{1,\ell},\qquad
+ r=\J{k-1}{0,\ell}.
+\]
+The leading coefficient of $q$ is $(n/k)\binom{n-1}{k-1}=\binom nk$. Every polynomial with that coefficient has the form
+\[
+ q+c r+(1-s)v,\qquad \deg v\le k-2,
+\]
+where $v=0$ at $k=1$. For the inner product $L_t(s^\ell fg)$ both $q$ and $r$ are orthogonal to $(1-s)v$. In those cross terms the value at one and the top coefficient vanish, and division by $1-s$ leaves the Jacobi orthogonality from Section 5. Consequently minimization needs only the scalar $c$.
+
+\subt{Three matrix entries}
+Using the norm and the two integrals of Section 5 gives
+\begin{align*}
+ L_t(s^\ell q^2)&=t d_k+tE_n\binom nk^2,\\
+ L_t(s^\ell qr)&=-t d_k,\\
+ L_t(s^\ell r^2)&=1-t(H_{k-1}+H_{n-k-1}).
+\end{align*}
+In the first line the squared norm of $\J{k-1}{1,\ell}$ is $k/(n(n-k))$. In the second line $r(1)=1$. The last entry is positive because the rim mass is positive. The minimum is therefore the first entry minus the square of the second divided by the third.
+
+\subt{Summing the modes}
+Each of the two $k=0$ harmonics contributes $1-tH_n+tE_n$. Count the others by extending $k$ from 1 to $n-1$ using symmetry, with no duplicate at the midpoint. Since $\sum d_k=2H_{n-1}$ and $\sum_{k=0}^n\binom nk^2=\binom{2n}n$, the resulting coefficient is
+\[
+ \boxed{2+t\left(\binom{2n}n E_n-\frac2n\right)
+ -t^2\sum_{k=1}^{n-1}\frac{d_k^2}{1-t(H_{k-1}+H_{n-k-1})}.}
+\]
+One can check this expression using only rational moment matrices at rational $t$. The array itself may have irrational radii.
+
+\page{8 \quad Size of the gain}
+Take $t=c/\sqrt n$ for fixed $c>0$. This is an admissible probability construction for all sufficiently large $n$, since the harmonic sums are $O(\log n)$. In either parity $j=\lfloor(n-1)/2\rfloor$. Stirling's formula gives
+\[
+ \binom{2n}{n}\sim\frac{4^n}{\sqrt{\pi n}},\qquad
+ \binom{n-1}{j}\sim 2^{n-1}\sqrt{\frac2{\pi n}},\qquad
+ \sqrt n\,\binom{2n}n E_n\longrightarrow 2\sqrt\pi .
+\]
+The denominators in the last sum of Section 7 tend uniformly to one, and
+\[
+ \sum_{k=1}^{n-1} d_k^2=
+ 2\sum_{k=1}^{n-1}\frac1{k^2}+\frac4n H_{n-1}
+ \longrightarrow\frac{\pi^2}{3}.
+\]
+Consequently this trial alone gives
+\[
+ \liminf_{n\to\infty}n(F_n-2)
+ \ \ge\ 2\sqrt\pi\,c-\frac{\pi^2}3c^2.
+\]
+Choosing $c=3/\pi^{3/2}$ gives $3/\pi$. This optimizes the displayed quadratic only. The inner rings together carry $O((\log n)/\sqrt n)$ of the total collection weight.
+
+\subt{Strict improvement at every order above one}
+At fixed $n\ge2$ the right derivative of the trial at zero is positive. Indeed
+\[
+ \binom{2n}n=\sum_{a=0}^n\binom na^2>2\binom{n-1}{j}^2
+\]
+by keeping indices $j$ and $j+1$ and using Pascal's identity, with at least one strict increase. For sufficiently small $t>0$ the trial beats the rim. At $n=1$ the rim is optimal by Section 2.
+
+\subt{The remaining question}
+An upper estimate $F_n\le 2+C/n$ would already improve the uniform argument, but on its own would not prove existence of the proposed limit. The construction gives no upper bound on the best possible coefficient of $1/n$. Even and odd quadratures differ, and the numerical intervals below do not resolve whether the two subsequences agree in the limit.
+\page{9 \quad A finite-order certificate}
+The data specify distinct squared radii $s_i$ with positive weights $w_i$ summing to one. The last node is one. Even orders include the origin and odd orders exclude it. There are $m+1$ nodes, $m=\mn$. This is a convenient form for generating near-optimal trials. No assertion about the support of all optimizers is needed.
+
+\subt{Lower bound}
+Compute moments $M_a=\sum_iw_i s_i^a$ for $0\le a\le n$. In harmonic $k$ let $p_k(s)=\sum_{j=0}^k c_js^j$ with $c_k=1$. Solve
+\[
+ \sum_{j=0}^{k-1} M_{\ell+i+j}c_j=-M_{\ell+i+k},
+ \qquad 0\le i<k,\quad \ell=n-2k.
+\]
+There are at least $k$ distinct positive nodes, so the Gram matrix is positive definite. The empty system gives $p_0=1$. By orthogonality the attained value in Section 2 is
+\[
+ L=\sum_{k=0}^{m}b_k\sum_{j=0}^k c_j M_{\ell+k+j}.
+\]
+This lower bound uses the exact solution of the equations, enclosed with ball arithmetic. A floating-point trial polynomial alone would bound the residual minimum in the wrong direction.
+
+\subt{Upper bound on the whole interval}
+Use these very polynomials for every competitor. Define
+\[
+ R(s)=\sum_{k=0}^{m} b_k\,s^{n-2k}p_k(s)^2,\qquad
+ G(s)=\binom{2n}n (1-s)\!\!\!\prod_{s_i<1}(s-s_i)^{a_i},
+\]
+where $a_i=2$ except $a_i=1$ at the origin. Then $F_n\le\sup R\le\sup(R+G)$ on $[0,1]$. The nonnegative $G$ cancels the leading term of $R$, vanishes on the trial support and flattens the sum for well-chosen arrays.
+
+Write $R+G=\sum_{j=0}^n h_js^j$. Setting $s=(1+\cos u)/2$ and expanding the powers of $\cos(u/2)$ gives the upper certificate
+\[
+ F_n\le A_0+2\sum_{i=1}^n |A_i|,\qquad
+ A_i=\sum_{j=i}^n4^{-j}\binom{2j}{j-i}h_j .
+\]
+This bound requires no angular or radial grid.
+
+\page{10 \quad Numerical benchmarks}
+The following intervals are strict. Both columns give endpoints in units of $10^{-10}$, so the last line means $2.0069821765<F_{200}<2.0069821769$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & Lower endpoint & Upper endpoint\\\midrule
+2&22499999999&22500000002\\
+3&21224617319&21224617322\\
+4&21585294329&21585294332\\
+8&21006818942&21006818945\\
+16&20612446205&20612446208\\
+24&20447368877&20447368880\\
+32&20354531207&20354531210\\
+64&20196672579&20196672584\\
+100&20132183847&20132183852\\
+150&20091244292&20091244295\\
+200&20069821765&20069821769\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the optimal normalized coefficient rises between orders three and four. One should distinguish this from the actual power at fixed small separation, whose prefactor also varies rapidly with order.
+
+\subt{Verification workflow}
+The archived \texttt{designs.json} contains 34 records. The coordinates and weights are integers in units of $10^{-17}$. The checker \texttt{certify.py} uses Arb through python-flint to solve the moment equations and enclose the complete polynomial bound at $13n+240$ bits. It requires strict comparisons at both ends. The fairly high working precision accommodates cancellation in the moment basis.
+
+The trial arrays came from numerical optimization in shifted Jacobi coordinates. Their origin does not enter certificate validity. For the lower bound, \texttt{controls.py} also takes ratios of exact integer Hankel determinants at orders 2 through 24. At orders 2 through 10 it constructs finite planar arrays and projects in Cartesian monomials for four directions each. This floating-point check tests the optical convention and normalization.
+
+\texttt{trial.py} separately tests the formula of Section 7 with rational moment determinants for 439 mode indices. The finite-order optimizations and quadrature trials are independent constructions. The rate estimates concern arbitrarily large orders and require analytic review.
+
+\page{11 \quad Context and limitations}
+\subt{Optical setting}
+\begin{enumerate}
+\item O.\ Guyon, E.\ A.\ Pluzhnik, M.\ J.\ Kuchner, B.\ Collins and S.\ T.\ Ridgway, \href{https://arxiv.org/abs/astro-ph/0608506v1}{Theoretical Limits on Extrasolar Terrestrial Planet Detection with Coronagraphs}. Section 3.3 formulates coronagraphic throughput limits using a linear optical system and output subspaces.
+\item O.\ Guyon, B.\ Mennesson, E.\ Serabyn and S.\ Martin, \href{https://arxiv.org/abs/1306.0179v1}{Optimal beam combiner design for nulling interferometers}. Sections 3 and 4 analyze modes at a given aperture geometry, including their Taylor orders. These motivate rejecting all low polynomial modes and then optimizing the aperture itself.
+\item Y.\ Xin, S.\ Y.\ Haffert and R.\ Landman, \href{https://arxiv.org/abs/2607.17637v2}{Optimal mode-sorting coronagraphy: limits of single-moded measurements for the Habitable Worlds Observatory}. This work studies throughput with one selected mode and a partially resolved star at finite separation. The present question sums every retained mode under an exact small-angle null.
+\end{enumerate}
+
+\subt{Related mathematical criterion}
+H.\ Dette and S.\ Titoff, \href{https://arxiv.org/abs/0908.1912v1}{Optimal discrimination designs}, Theorems 2.1 and 2.2, relate a least-squares design problem to uniform approximation. Our radial functional has several weighted polynomial fits sharing one measure. Section 9 only requires the direct upper bound from testing a collection of polynomials.
+
+We have not located the proposed high-order asymptotic question or a solution in these sources. The sharp coefficient concerns this particular idealization. A physical design with finite subapertures would also have to model their spatial transfer functions, as well as real throughput losses.
+
+\subt{Credits and archive}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers. OpenAI Codex (gpt-6.3-astra high) assisted with research, proofs, computations, graphics and preparation. The accompanying repository gives the calculation record, scripts, figure source, original tables and licenses.
+\end{document}
